@@ -49,7 +49,8 @@ app.py (Streamlit)  ──► Answer, confidence bar, source citation, highlight
 ```text
 qa-system/
 ├── app.py                     # Streamlit web application
-├── requirements.txt           # Pinned open-source dependencies
+├── requirements.txt           # Pinned app runtime dependencies
+├── requirements-training.txt  # Optional fine-tuning/evaluation dependencies
 ├── README.md                  # Project documentation
 ├── data/
 │   ├── raw/                   # Sample PDF/TXT files for testing
@@ -77,32 +78,48 @@ qa-system/
 
 ## Setup Instructions
 
-### Windows (Anaconda / PowerShell)
+### Windows (PowerShell)
 
 ```powershell
-cd qa-system
-conda create -n qa_env python=3.10 -y
-conda activate qa_env
-pip install -r requirements.txt
+git clone https://github.com/ajeet372/my-chatbot.git
+cd my-chatbot
+py -3.11 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
-*(Optional smaller CPU-only PyTorch install: run `pip install torch==2.4.1 --index-url https://download.pytorch.org/whl/cpu` before `pip install -r requirements.txt`.)*
+Then open **http://localhost:8501** in Chrome. Keep PowerShell open while using the app. On first start, the app downloads its open-source QA and embedding models, so the laptop needs internet access and enough free disk space.
 
 ### Linux / macOS
 
 ```bash
-cd qa-system
+cd my-chatbot
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
+python -m streamlit run app.py
 ```
 
 ---
+
+## Run the app from GitHub
+
+The GitHub page contains the project's source code; it does not itself run a Python app. To use the app from another laptop, follow the Windows setup above. To get a shareable website link, deploy the repo to [Streamlit Community Cloud](https://share.streamlit.io/):
+
+1. Sign in with the GitHub account that owns or has admin access to this repo.
+2. Choose **Create app**, then select repository `ajeet372/my-chatbot`, branch `main`, and entrypoint `app.py`.
+3. In **Advanced settings**, choose **Python 3.11**, then deploy. Streamlit will provide a public `*.streamlit.app` link that can be opened on other laptops.
+
+The first deployment may take several minutes because it installs Python packages and downloads the QA/embedding models. Community Cloud has limited CPU and memory, so performance can be slower than running locally.
+
+For fine-tuning, evaluation datasets, and local tests, install the optional extra dependencies with `python -m pip install -r requirements-training.txt`.
 
 ## Usage
 
 ### 1. Run Unit Tests
 ```bash
+python -m pip install -r requirements-training.txt
 pytest -v tests/
 ```
 
@@ -119,7 +136,7 @@ pytest -v tests/
   ```bash
   python training/train.py --resume
   ```
-- **Google Colab:** Upload or clone `qa-system/` in Colab, install `requirements.txt`, and run `!python training/train.py`. The script automatically detects CUDA GPUs and uses FP16 without code changes.
+- **Google Colab:** Upload or clone `my-chatbot/` in Colab, install `requirements-training.txt`, and run `!python training/train.py`. The script automatically detects CUDA GPUs and uses FP16 without code changes.
 
 ### 3. CLI Pipeline Test
 ```bash
@@ -148,18 +165,6 @@ Outputs CSV tables and PNG bar charts into `report/`.
 - The animated CSS assistant avatar changes its mouth and eye motion while a reply streams. Conversation memory and searchable chat threads are kept for the current app session.
 
 The reply language option is in the microphone settings on Home. The first voice use downloads the speech model from Hugging Face. Choosing Hindi may also download local translation models on first use. Microphone recording requires the pinned `streamlit-mic-recorder` package and a supported browser. Speech playback uses the browser; no cloud speech API is used.
-### Run the Project in Chrome on Windows
-
-Install Python 3.10+, then in PowerShell from this folder run:
-
-```powershell
-py -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-python -m streamlit run app.py
-```
-
-Streamlit opens the app in your browser. If it does not, go to **http://localhost:8501** in Chrome. Leave PowerShell running while using the app.
 
 ## Evaluation
 

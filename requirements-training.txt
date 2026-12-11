@@ -1,0 +1,6 @@
+-r requirements.txt
+
+# Fine-tuning, evaluation datasets, and local tests
+datasets==3.0.1
+accelerate==0.34.2
+pytest==8.3.3
