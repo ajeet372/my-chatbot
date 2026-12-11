@@ -133,6 +133,26 @@ def _build_theme_css(dark_mode: bool) -> str:
     0%, 100% {{ transform: scaleY(0.28); opacity: 0.55; }}
     50% {{ transform: scaleY(1); opacity: 1; }}
 }}
+@keyframes mascotBob {{
+    0%, 100% {{ transform: translateY(0) rotate(-2deg); }}
+    50% {{ transform: translateY(-11px) rotate(2deg); }}
+}}
+@keyframes mascotGlow {{
+    0%, 100% {{ opacity: .42; transform: scale(.86); filter: blur(8px); }}
+    50% {{ opacity: .9; transform: scale(1.13); filter: blur(15px); }}
+}}
+@keyframes sparkle {{
+    0%, 100% {{ opacity: .3; transform: scale(.72) rotate(0deg); }}
+    50% {{ opacity: 1; transform: scale(1.25) rotate(22deg); }}
+}}
+@keyframes cardFloat {{
+    0%, 100% {{ transform: translateY(0); }}
+    50% {{ transform: translateY(-4px); }}
+}}
+@keyframes borderShimmer {{
+    0%, 100% {{ box-shadow: 0 14px 38px rgba(79,70,229,.14), 0 0 20px rgba(34,211,238,.18); }}
+    50% {{ box-shadow: 0 14px 42px rgba(79,70,229,.24), 0 0 34px rgba(192,132,252,.3); }}
+}}
 
 [data-testid="stDecoration"] {{
     background: linear-gradient(90deg, #4f46e5, #9333ea, #38bdf8) !important;
@@ -379,7 +399,7 @@ div[data-testid="stHorizontalBlock"]:has(.nav-logo) button[kind="primary"] p {{
     content:""; position:absolute; width:clamp(150px, 20vw, 225px); aspect-ratio:1;
     border-radius:50%; z-index:-1;
     background:radial-gradient(circle, rgba(35,199,255,.23), rgba(94,47,255,.16) 47%, transparent 72%);
-    filter:blur(5px);
+    filter:blur(5px); animation:mascotGlow 3.8s ease-in-out infinite;
 }}
 .mascot-orbit {{
     position:absolute; width:clamp(260px, 32vw, 370px); height:98px; border:2px solid rgba(34,211,238,.88);
@@ -392,10 +412,11 @@ div[data-testid="stHorizontalBlock"]:has(.nav-logo) button[kind="primary"] p {{
 }}
 .mascot-emoji {{
     font-size:clamp(10rem, 21vw, 17rem); line-height:1; filter:drop-shadow(0 0 12px #22d3ee) drop-shadow(0 0 26px #6d28d9);
-    animation:floatOrb 3.2s ease-in-out infinite;
+    animation:mascotBob 3.2s ease-in-out infinite;
 }}
-.mascot-spark {{ position:absolute; color:#67e8f9; text-shadow:0 0 10px #22d3ee; font-size:1.4rem; }}
+.mascot-spark {{ position:absolute; color:#67e8f9; text-shadow:0 0 10px #22d3ee; font-size:1.4rem; animation:sparkle 2.4s ease-in-out infinite; }}
 .mascot-spark.one {{ top:15%; left:8%; }} .mascot-spark.two {{ top:20%; right:8%; color:#c084fc; }}
+.mascot-spark.two {{ animation-delay:1.1s; }}
 .hero-copy {{ text-align:center; }}
 .hero-badges {{ display:flex; justify-content:center; flex-wrap:wrap; gap:.45rem; margin-top:.9rem; }}
 .hero-badge {{
@@ -487,6 +508,7 @@ div[data-testid="stHorizontalBlock"]:has(.chat-shell-hook) {{
     margin: 0.9rem auto 1rem auto !important;
     align-items: center;
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    animation:borderShimmer 4.5s ease-in-out infinite;
 }}
 
 div[data-testid="stHorizontalBlock"]:has(.chat-shell-hook):focus-within {{
@@ -573,6 +595,11 @@ div[data-testid="stHorizontalBlock"]:has(.suggestion-card-hook) button {{
     white-space: normal !important;
     color: {text_primary} !important;
 }}
+div[data-testid="stHorizontalBlock"]:has(.suggestion-card-hook) > div {{ animation:cardFloat 4s ease-in-out infinite; }}
+div[data-testid="stHorizontalBlock"]:has(.suggestion-card-hook) > div:nth-child(2) {{ animation-delay:.35s; }}
+div[data-testid="stHorizontalBlock"]:has(.suggestion-card-hook) > div:nth-child(3) {{ animation-delay:.7s; }}
+div[data-testid="stHorizontalBlock"]:has(.suggestion-card-hook) > div:nth-child(4) {{ animation-delay:1.05s; }}
+div[data-testid="stHorizontalBlock"]:has(.suggestion-card-hook) > div:nth-child(5) {{ animation-delay:1.4s; }}
 div[data-testid="stHorizontalBlock"]:has(.suggestion-card-hook) > div:nth-child(1) button {{
     background:linear-gradient(145deg,rgba(18,39,143,.95),rgba(12,13,49,.95)) !important;
     border-color:rgba(56,115,255,.72) !important; box-shadow:0 0 22px rgba(37,99,235,.23) !important;
@@ -595,6 +622,7 @@ div[data-testid="stHorizontalBlock"]:has(.suggestion-card-hook) > div:nth-child(
 }}
 
 div[data-testid="stHorizontalBlock"]:has(.suggestion-card-hook) button:hover {{
+    animation-play-state:paused;
     transform: translateY(-4px);
     border-color: #6366f1 !important;
     box-shadow: 0 14px 30px rgba(79, 70, 229, 0.18) !important;
@@ -753,6 +781,12 @@ div[data-testid="stHorizontalBlock"]:has(.suggestion-card-hook) button:hover {{
         flex: 1 1 calc(50% - 0.5rem) !important;
         min-width: calc(50% - 0.5rem) !important;
     }}
+}}
+@media (prefers-reduced-motion: reduce) {{
+    .stApp, .mascot-stage::before, .mascot-orbit, .mascot-emoji, .mascot-spark,
+    .ai-orb, .ai-orb::before, .ai-orb::after, .voice-capture-wave span,
+    div[data-testid="stHorizontalBlock"]:has(.chat-shell-hook),
+    div[data-testid="stHorizontalBlock"]:has(.suggestion-card-hook) > div {{ animation:none !important; }}
 }}
 </style>
 """
