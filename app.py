@@ -196,7 +196,7 @@ section[data-testid="stSidebar"] * {{
 }}
 
 .block-container {{
-    max-width: 1140px;
+    max-width: 1320px;
     padding-top: 3.1rem !important;
     padding-bottom: 3.2rem;
 }}
@@ -226,7 +226,8 @@ section[data-testid="stSidebar"] {{
 }}
 
 div[data-testid="stElementContainer"]:has(.chat-shell-hook),
-div[data-testid="stElementContainer"]:has(.suggestion-card-hook) {{
+div[data-testid="stElementContainer"]:has(.suggestion-card-hook),
+div[data-testid="stElementContainer"]:has(.nav-menu-hook) {{
     display: none !important;
 }}
 
@@ -256,40 +257,57 @@ div[data-testid="stElementContainer"]:has(.suggestion-card-hook) {{
 
 /* Top Navbar */
 div[data-testid="stHorizontalBlock"]:has(.nav-logo) {{
-    background: {glass_bg};
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid {border_col};
-    border-radius: 999px;
-    padding: 0.34rem 0.7rem;
-    box-shadow: 0 0 26px rgba(35, 80, 255, 0.19), inset 0 0 18px rgba(80, 40, 255, 0.09);
-    margin: 0.1rem auto 1.05rem;
+    width:100% !important;
+    max-width:1320px;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    padding: 0.15rem 0;
+    margin: 0 auto 0.3rem;
     align-items: center;
 }}
 
+div[data-testid="stHorizontalBlock"]:has(.nav-menu-hook):not(:has(.nav-logo)) {{
+    width:100%;
+    max-width:540px;
+    margin:0;
+    background:rgba(5,11,42,.82);
+    backdrop-filter:blur(16px);
+    border:1px solid rgba(78,104,255,.35);
+    border-radius:999px;
+    padding:.24rem .38rem;
+    box-shadow:0 0 25px rgba(51,74,255,.16),inset 0 0 14px rgba(72,54,255,.08);
+    align-items:center;
+}}
+
 .nav-logo {{
-    display:none;
+    display:flex;
     align-items: center;
-    gap: 0.55rem;
+    gap: 0.7rem;
     font-weight: 800;
-    font-size: 1.04rem;
+    font-size: 1rem;
     color: {text_primary};
-    padding: 0.25rem 0.35rem;
+    padding: 0.1rem 0.25rem;
+    margin-left:1.5rem;
     white-space: nowrap;
 }}
 
 .nav-logo-badge {{
-    width: 30px;
-    height: 30px;
-    border-radius: 10px;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     background: linear-gradient(135deg, #22d3ee, #6366f1 52%, #c026d3);
     color: #ffffff !important;
-    font-size: 0.95rem;
-    box-shadow: 0 0 18px rgba(99, 102, 241, 0.52);
+    font-size: 1.55rem;
+    border:1px solid rgba(125,211,252,.78);
+    box-shadow: 0 0 18px rgba(34, 211, 238, 0.62),0 0 30px rgba(99,102,241,.34);
 }}
+.nav-brand-name {{ color:#f4f7ff !important; font-size:1.02rem; font-weight:850; line-height:1.1; }}
+.nav-brand-sub {{ color:#c2c9e5 !important; font-size:.68rem; font-weight:400; margin-top:.2rem; }}
+.nav-brand-online {{ color:#52f0b1 !important; font-size:.65rem; margin-top:.12rem; }}
 
 div[data-testid="stHorizontalBlock"]:has(.nav-logo) button {{
     background: transparent !important;
@@ -301,6 +319,30 @@ div[data-testid="stHorizontalBlock"]:has(.nav-logo) button {{
     transition: all 0.18s ease !important;
     box-shadow: none !important;
     white-space: nowrap !important;
+}}
+
+div[data-testid="stHorizontalBlock"]:has(.nav-menu-hook):not(:has(.nav-logo)) button {{
+    background:transparent !important;
+    border:0 !important;
+    border-radius:999px !important;
+    color:#e9edff !important;
+    font-size:.84rem !important;
+    font-weight:600 !important;
+    padding:.48rem .42rem !important;
+    box-shadow:none !important;
+    white-space:nowrap !important;
+}}
+div[data-testid="stHorizontalBlock"]:has(.nav-menu-hook):not(:has(.nav-logo)) button:hover {{
+    background:rgba(76,91,255,.2) !important;
+}}
+div[data-testid="stHorizontalBlock"]:has(.nav-menu-hook):not(:has(.nav-logo)) button[data-testid="stBaseButton-primary"],
+div[data-testid="stHorizontalBlock"]:has(.nav-menu-hook):not(:has(.nav-logo)) button[kind="primary"] {{
+    background:linear-gradient(105deg,#12c8ff,#4338ff 52%,#c000ff) !important;
+    color:#fff !important; box-shadow:0 0 18px rgba(63,90,255,.65) !important;
+}}
+div[data-testid="stHorizontalBlock"]:has(.nav-menu-hook):not(:has(.nav-logo)) button[data-testid="stBaseButton-primary"] p,
+div[data-testid="stHorizontalBlock"]:has(.nav-menu-hook):not(:has(.nav-logo)) button[kind="primary"] p {{
+    color:#fff !important;
 }}
 
 div[data-testid="stHorizontalBlock"]:has(.nav-logo) button:hover {{
@@ -330,7 +372,7 @@ div[data-testid="stHorizontalBlock"]:has(.nav-logo) button[kind="primary"] p {{
     max-width:930px; margin:0 auto;
 }}
 .mascot-stage {{
-    min-height:245px; position:relative; display:flex; align-items:center; justify-content:center;
+    min-height:260px; position:relative; display:flex; align-items:center; justify-content:center;
     isolation:isolate;
 }}
 .mascot-stage::before {{
@@ -340,7 +382,7 @@ div[data-testid="stHorizontalBlock"]:has(.nav-logo) button[kind="primary"] p {{
     filter:blur(5px);
 }}
 .mascot-orbit {{
-    position:absolute; width:190px; height:64px; border:2px solid rgba(34,211,238,.88);
+    position:absolute; width:clamp(260px, 32vw, 370px); height:98px; border:2px solid rgba(34,211,238,.88);
     border-radius:50%; transform:rotate(-19deg); box-shadow:0 0 14px #22d3ee, inset 0 0 12px #4338ca;
     animation:orbOrbit 12s linear infinite;
 }}
@@ -349,7 +391,7 @@ div[data-testid="stHorizontalBlock"]:has(.nav-logo) button[kind="primary"] p {{
     border-radius:50%; transform:rotate(22deg);
 }}
 .mascot-emoji {{
-    font-size:clamp(7rem, 13vw, 10rem); line-height:1; filter:drop-shadow(0 0 12px #22d3ee) drop-shadow(0 0 26px #6d28d9);
+    font-size:clamp(10rem, 21vw, 17rem); line-height:1; filter:drop-shadow(0 0 12px #22d3ee) drop-shadow(0 0 26px #6d28d9);
     animation:floatOrb 3.2s ease-in-out infinite;
 }}
 .mascot-spark {{ position:absolute; color:#67e8f9; text-shadow:0 0 10px #22d3ee; font-size:1.4rem; }}
@@ -434,7 +476,7 @@ div[data-testid="stHorizontalBlock"]:has(.nav-logo) button[kind="primary"] p {{
 
 div[data-testid="stHorizontalBlock"]:has(.chat-shell-hook) {{
     width: 100% !important;
-    max-width: 840px !important;
+    max-width: 980px !important;
     background: {glass_strong};
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
@@ -547,6 +589,10 @@ div[data-testid="stHorizontalBlock"]:has(.suggestion-card-hook) > div:nth-child(
     background:linear-gradient(145deg,rgba(15,54,144,.78),rgba(10,20,63,.96)) !important;
     border-color:rgba(56,189,248,.72) !important; box-shadow:0 0 22px rgba(14,165,233,.18) !important;
 }}
+div[data-testid="stHorizontalBlock"]:has(.suggestion-card-hook) > div:nth-child(5) button {{
+    background:linear-gradient(145deg,rgba(79,50,11,.76),rgba(27,23,61,.96)) !important;
+    border-color:rgba(250,204,21,.68) !important; box-shadow:0 0 22px rgba(250,204,21,.16) !important;
+}}
 
 div[data-testid="stHorizontalBlock"]:has(.suggestion-card-hook) button:hover {{
     transform: translateY(-4px);
@@ -638,6 +684,10 @@ div[data-testid="stHorizontalBlock"]:has(.suggestion-card-hook) button:hover {{
     border: 1px solid {border_col};
     margin: 0.15rem 0.35rem 0.15rem 0;
 }}
+.upload-shell-hook {{ display:none; }}
+[data-testid="stExpander"]:has(.upload-shell-hook) {{
+    max-width:900px; margin-left:auto; margin-right:auto;
+}}
 
 [data-testid="stMetric"] {{
     background: {glass_bg};
@@ -673,8 +723,8 @@ div[data-testid="stHorizontalBlock"]:has(.suggestion-card-hook) button:hover {{
     div[data-testid="stHorizontalBlock"]:has(.mascot-stage) {{ align-items:center; }}
     div[data-testid="stHorizontalBlock"]:has(.suggestion-card-hook) {{ flex-wrap: wrap !important; }}
     div[data-testid="stHorizontalBlock"]:has(.suggestion-card-hook) > div {{
-        flex: 1 1 calc(50% - 0.6rem) !important;
-        min-width: calc(50% - 0.6rem) !important;
+        flex: 1 1 calc(33.333% - 0.6rem) !important;
+        min-width: calc(33.333% - 0.6rem) !important;
     }}
 }}
 
@@ -683,9 +733,9 @@ div[data-testid="stHorizontalBlock"]:has(.suggestion-card-hook) button:hover {{
     .block-container {{ padding-top: 1.25rem !important; padding-left: 0.8rem; padding-right: 0.8rem; }}
     .hero-section {{ padding: 0.35rem 0.15rem 0.65rem; }}
     .hero-layout {{ grid-template-columns:1fr; gap:.15rem; }}
-    .mascot-stage {{ min-height:140px; }}
-    .mascot-emoji {{ font-size:6rem; }}
-    .mascot-orbit {{ width:145px; height:48px; }}
+    .mascot-stage {{ min-height:170px; }}
+    .mascot-emoji {{ font-size:8rem; }}
+    .mascot-orbit {{ width:230px; height:68px; }}
     .hero-copy {{ text-align:center; }}
     div[data-testid="stHorizontalBlock"]:has(.mascot-stage) {{ flex-direction:column !important; gap:0 !important; }}
     div[data-testid="stHorizontalBlock"]:has(.mascot-stage) > div {{ width:100% !important; flex:1 1 100% !important; }}
@@ -697,9 +747,11 @@ div[data-testid="stHorizontalBlock"]:has(.suggestion-card-hook) button:hover {{
         flex-wrap: wrap !important;
         gap: 0.25rem;
     }}
+    .nav-logo {{ margin-left:0; }}
+    div[data-testid="stHorizontalBlock"]:has(.nav-menu-hook):not(:has(.nav-logo)) {{ max-width:100%; flex-wrap:wrap !important; }}
     div[data-testid="stHorizontalBlock"]:has(.suggestion-card-hook) > div {{
-        flex: 1 1 100% !important;
-        min-width: 100% !important;
+        flex: 1 1 calc(50% - 0.5rem) !important;
+        min-width: calc(50% - 0.5rem) !important;
     }}
 }}
 </style>
@@ -894,7 +946,7 @@ def _build_retriever(
 
 
 def _generate_suggested_questions(chunks: list[TextChunk]) -> list[dict[str, str]]:
-    """Generate 4 contextual suggestion cards grounded in the currently loaded docs."""
+    """Generate 5 contextual suggestion cards grounded in the currently loaded docs."""
     defaults = [
         {
             "icon": "💬",
@@ -919,6 +971,12 @@ def _generate_suggested_questions(chunks: list[TextChunk]) -> list[dict[str, str
             "title": "Learn Smarter",
             "subtitle": "Understand core concepts and terminology in your files.",
             "prompt": "How does dense retrieval solve vocabulary mismatch between synonyms like cost and price?",
+        },
+        {
+            "icon": "⚡",
+            "title": "Be More Productive",
+            "subtitle": "Save time with quick answers from your files.",
+            "prompt": "What are the most useful practical takeaways from these documents?",
         },
     ]
     if not chunks:
@@ -954,12 +1012,14 @@ def _generate_suggested_questions(chunks: list[TextChunk]) -> list[dict[str, str
         ("✍️", "Write Better", "Pull clear explanations from your documents."),
         ("💻", "Code Helper", "Inspect technical details in your documents."),
         ("🎓", "Learn Smarter", "Explore concepts and terminology in your docs."),
+        ("⚡", "Be More Productive", "Get quick practical takeaways from your files."),
     ]
     templates = [
         "What is {topic} according to the document?",
         "How is {topic} explained in the uploaded text?",
         "What details or specifications are given about {topic}?",
         "Why is {topic} important in these documents?",
+        "What practical takeaway is given for {topic}?",
     ]
     cards: list[dict[str, str]] = []
     for idx, (icon, title, subtitle) in enumerate(icons_titles):
@@ -1034,42 +1094,39 @@ def _render_copy_button(text_to_copy: str, key_suffix: str) -> None:
 
 
 def _render_top_navbar() -> str:
-    """Render responsive top navbar with Logo, Home, Features, Analytics, Pricing, Login."""
+    """Render the brand header and primary page navigation."""
     active_page = st.session_state["active_page"]
     user_label = st.session_state.get("logged_in_user") or "Login"
 
-    c_logo, c_home, c_feat, c_ana, c_price, c_login = st.columns(
-        [2.3, 0.9, 1.0, 1.05, 0.95, 1.0]
-    )
+    c_logo, c_nav = st.columns([3.0, 5.0], gap="small")
 
     with c_logo:
-        st.markdown('<span class="nav-logo"></span>', unsafe_allow_html=True)
-        if st.button(
-            "✦  My Chatbot",
-            key="nav_brand_home",
-            type="primary" if active_page == "Home" else "secondary",
-            use_container_width=True,
-        ):
-            st.session_state["active_page"] = "Home"
-            st.rerun()
+        st.markdown(
+            '<div class="nav-logo">'
+            '<span class="nav-logo-badge">🤖</span>'
+            '<div><div class="nav-brand-name">My Chatbot</div>'
+            '<div class="nav-brand-sub">Automatic Question Answering</div>'
+            '<div class="nav-brand-online">● Online</div></div></div>',
+            unsafe_allow_html=True,
+        )
 
-    nav_items = [
-        (c_home, "Home", "⌂  Home"),
-        (c_feat, "Features", "✧  Features"),
-        (c_ana, "Analytics", "▥  Analytics"),
-        (c_price, "Pricing", "◇  Pricing"),
-        (c_login, "Login", f"♙  {user_label}"),
-    ]
-    for col, page_key, btn_text in nav_items:
-        with col:
-            btn_type = (
-                "primary"
-                if active_page == page_key and page_key != "Home"
-                else "secondary"
-            )
-            if st.button(btn_text, key=f"nav_{page_key}", type=btn_type, use_container_width=True):
-                st.session_state["active_page"] = page_key
-                st.rerun()
+    with c_nav:
+        nav_cols = st.columns([0.9, 1.0, 1.1, 0.9, 0.9], gap="small")
+        nav_items = [
+            ("Home", "⌂  Home"),
+            ("Features", "✦  Features"),
+            ("Analytics", "▥  Analytics"),
+            ("Pricing", "◇  Pricing"),
+            ("Login", f"♙  {user_label}"),
+        ]
+        for col, (page_key, btn_text) in zip(nav_cols, nav_items):
+            with col:
+                if page_key == "Home":
+                    st.markdown('<span class="nav-menu-hook"></span>', unsafe_allow_html=True)
+                btn_type = "primary" if active_page == page_key else "secondary"
+                if st.button(btn_text, key=f"nav_{page_key}", type=btn_type, use_container_width=True):
+                    st.session_state["active_page"] = page_key
+                    st.rerun()
 
     return st.session_state["active_page"]
 
@@ -1546,14 +1603,6 @@ def main() -> None:
 
     # --- Sidebar Advanced Pipeline Settings ---
     with st.sidebar:
-        st.markdown(
-            '<div class="sidebar-brand">'
-            '<div class="sidebar-brand-icon">🤖</div>'
-            '<div><div class="sidebar-brand-name">My Chatbot</div>'
-            '<div class="sidebar-brand-sub">Automatic Question Answering</div>'
-            '<div class="sidebar-online">● Online</div></div></div>',
-            unsafe_allow_html=True,
-        )
         st.markdown("#### AI Controls")
         status_placeholder = st.empty()
         retriever_label = st.selectbox(
@@ -1593,11 +1642,6 @@ def main() -> None:
         )
 
         with st.expander("⚙️ Advanced Settings", expanded=False):
-            st.selectbox(
-                "Reply language",
-                options=["English", "हिन्दी"],
-                key="assistant_language",
-            )
             sentence_aware = st.toggle(
                 "Sentence-Aware Chunking",
                 value=DEFAULT_CONFIG.sentence_aware_chunking,
@@ -1623,6 +1667,23 @@ def main() -> None:
 
     # Apply dynamic Light/Dark CSS after reading theme toggle
     st.markdown(_build_theme_css(dark_theme), unsafe_allow_html=True)
+    if st.session_state.get("active_page") == "Home":
+        st.markdown(
+            """
+            <style>
+              section[data-testid="stSidebar"],
+              [data-testid="stSidebarCollapsedControl"] { display:none !important; }
+              .stApp::after { left:0 !important; }
+              .block-container {
+                max-width:1320px !important;
+                padding-top:.8rem !important;
+                padding-left:1.1rem !important;
+                padding-right:1.1rem !important;
+              }
+            </style>
+            """,
+            unsafe_allow_html=True,
+        )
 
     # Load cached reader
     reader = load_qa_reader(quantize_cpu=quantize_cpu)
@@ -1685,7 +1746,7 @@ def main() -> None:
         return
 
     # --- Home Dashboard: Hero + Rounded Chat Bar + Drag-and-Drop + Suggestions ---
-    hero_left, hero_right = st.columns([0.9, 1.25], gap="small")
+    hero_left, hero_right = st.columns([1.0, 1.08], gap="small")
     with hero_left:
         st.markdown(
             '<div class="mascot-stage">'
@@ -1719,6 +1780,11 @@ def main() -> None:
         st.markdown('<span class="chat-shell-hook"></span>', unsafe_allow_html=True)
         with st.popover("🎙", help="Record a question in English or Hindi"):
             st.markdown("**Voice Chat · English / हिन्दी**")
+            st.selectbox(
+                "Assistant reply language",
+                options=["English", "हिन्दी"],
+                key="assistant_language",
+            )
             voice_language = st.selectbox(
                 "Spoken question language", ["English", "हिन्दी"], key="voice_language"
             )
@@ -1762,6 +1828,7 @@ def main() -> None:
 
     # Drag-and-Drop Upload Area & Uploaded Document Preview
     with st.expander("📂 Drag & Drop PDF / TXT Documents & Preview", expanded=False):
+        st.markdown('<span class="upload-shell-hook"></span>', unsafe_allow_html=True)
         st.file_uploader(
             "Drop multiple PDF or TXT files here",
             type=["pdf", "txt"],
@@ -1786,7 +1853,7 @@ def main() -> None:
         active_files = [name for name, cnt in page_counts.items() if cnt > 0]
         chips_html = "".join(f'<span class="doc-chip">📄 {html.escape(fn)}</span>' for fn in active_files)
         st.markdown(
-            f'<div style="text-align:center;margin:0.4rem 0 1rem 0;">'
+            f'<div style="text-align:center;margin:0.35rem 0 0.45rem 0;">'
             f"{chips_html}"
             f'<span class="doc-chip">🧩 {len(chunks)} chunks indexed</span>'
             "</div>",
@@ -1795,7 +1862,7 @@ def main() -> None:
 
     # Dynamic Suggestion Cards grounded in uploaded documents
     cards = _generate_suggested_questions(chunks)
-    s_cols = st.columns(4)
+    s_cols = st.columns(5)
     for idx, (col, card) in enumerate(zip(s_cols, cards)):
         with col:
             st.markdown('<span class="suggestion-card-hook"></span>', unsafe_allow_html=True)

@@ -145,7 +145,7 @@ Outputs CSV tables and PNG bar charts into `report/`.
 - Choose English or Hindi for the assistant reply. Hindi text questions are translated locally before document search, and English answers are translated locally when Hindi replies are selected. Use **Listen to answer** to hear replies with the browser's built-in speech voices.
 - Previous questions and answers remain searchable in the session's **Chat History** section.
 
-The Reply language option is in the sidebar under Advanced Settings. The first voice use downloads the speech model from Hugging Face. Choosing Hindi may also download local translation models on first use. Microphone recording requires the pinned `streamlit-mic-recorder` package and a supported browser. Speech playback uses the browser; no cloud speech API is used.
+The reply language option is available from the microphone settings beside the chat input on the home page, and in Advanced Settings on other pages. The first voice use downloads the speech model from Hugging Face. Choosing Hindi may also download local translation models on first use. Microphone recording requires the pinned `streamlit-mic-recorder` package and a supported browser. Speech playback uses the browser; no cloud speech API is used.
 ### Run the Project in Chrome on Windows
 
 Install Python 3.10+, then in PowerShell from this folder run:
@@ -162,4 +162,5 @@ Streamlit opens the app in your browser. If it does not, go to **http://localhos
 ## Evaluation
 
 Run `python src/evaluate.py --quick` to generate local comparison tables and charts under `report/`.
+
 
