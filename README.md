@@ -140,15 +140,15 @@ Outputs CSV tables and PNG bar charts into `report/`.
 
 ## Voice Chat and Languages
 
-- Record a short question in English or Hindi from the **Voice Chat** panel. Chrome will ask for microphone permission; the project installs mic recording support from requirements.txt.
+- Tap the microphone button inside the chat bar to record a question in English or Hindi. Chrome will ask for microphone permission; mic support installs from requirements.txt.
 - Speech recognition runs locally with the compact Whisper Tiny model. For Hindi speech, the transcript is translated to English locally so the document QA reader can search English documents.
 - Choose English or Hindi for the assistant reply. Hindi text questions are translated locally before document search, and English answers are translated locally when Hindi replies are selected. Use **Listen to answer** to hear replies with the browser's built-in speech voices.
 - Previous questions and answers remain searchable in the session's **Chat History** section.
 
-The first voice use downloads the speech model from Hugging Face. Choosing Hindi may also download local translation models on first use. Microphone recording requires the pinned streamlit-mic-recorder package from requirements.txt and a supported browser. If the mic is unavailable, install dependencies with `python -m pip install -r requirements.txt` and restart Streamlit. Speech playback uses the browser. No cloud speech API is used.
+The Reply language option is in the sidebar under Advanced Settings. The first voice use downloads the speech model from Hugging Face. Choosing Hindi may also download local translation models on first use. Microphone recording requires the pinned `streamlit-mic-recorder` package and a supported browser. Speech playback uses the browser; no cloud speech API is used.
 ### Run the Project in Chrome on Windows
 
-Install Python 3.10+, then open PowerShell in this folder:
+Install Python 3.10+, then in PowerShell from this folder run:
 
 ```powershell
 py -m venv .venv
@@ -157,5 +157,9 @@ python -m pip install -r requirements.txt
 python -m streamlit run app.py
 ```
 
-Streamlit opens the local app in your browser; if it does not, visit **http://localhost:8501** in Chrome. Keep PowerShell open while using the app. Microphone access is provided by `streamlit-mic-recorder`; allow Chrome microphone permission. On first use, Whisper and Hindi translation models download from Hugging Face. Fine-tuned QA weights are omitted because they exceed GitHub's file-size limit; the app uses the documented base model fallback until you train a local model with `python training/train.py`.
+Streamlit opens the app in your browser. If it does not, go to **http://localhost:8501** in Chrome. Leave PowerShell running while using the app.
+
+## Evaluation
+
+Run `python src/evaluate.py --quick` to generate local comparison tables and charts under `report/`.
 

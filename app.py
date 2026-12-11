@@ -1,12 +1,12 @@
 """Streamlit web application for the Automatic Question Answering System.
 
-Premium local AI Document QA Dashboard featuring:
+Premium local AI Document QA Dashboard with a futuristic neon interface featuring:
 - Top navigation bar (Logo, Home, Features, Analytics, Pricing, Login)
 - Animated purple-blue gradient background with glassmorphism & Dark/Light themes
 - Collapsible Left Sidebar with live status indicator, retriever/embedding/reranker
   controls, chunk size & overlap sliders, and Advanced Settings accordion
-- Hero section with animated AI orb ("Your AI Assistant is Here")
-- Rounded chat bar (attachment popover + prompt input + Send button) & drag-and-drop
+- Split hero with a glowing assistant mascot and the welcome message “Your AI Assistant is Here”
+- Mic-enabled rounded chat bar, prompt input, animated Send button, and drag-and-drop documents
   multi-file PDF/TXT uploader with Uploaded Document Preview
 - Dynamic suggested questions generated from uploaded documents
 - Highlighted answer card with page/chunk citations, confidence bar, retrieved
@@ -71,13 +71,13 @@ DENSE_MODELS: tuple[str, ...] = (
 
 
 def _build_theme_css(dark_mode: bool) -> str:
-    """Return responsive glassmorphic CSS for either Light or Dark theme."""
+    """Return responsive neon-dashboard CSS for either Light or Dark theme."""
     if dark_mode:
         bg_gradient = (
-            "radial-gradient(circle at 12% 15%, rgba(99, 102, 241, 0.28) 0%, transparent 42%),"
-            "radial-gradient(circle at 88% 18%, rgba(168, 85, 247, 0.24) 0%, transparent 44%),"
-            "radial-gradient(circle at 50% 85%, rgba(56, 189, 248, 0.16) 0%, transparent 48%),"
-            "linear-gradient(135deg, #0b1026 0%, #151238 48%, #0f172a 100%)"
+            "radial-gradient(circle at 12% 15%, rgba(99, 102, 241, 0.20) 0%, transparent 42%),"
+            "radial-gradient(circle at 88% 18%, rgba(168, 85, 247, 0.16) 0%, transparent 44%),"
+            "radial-gradient(circle at 50% 85%, rgba(56, 189, 248, 0.13) 0%, transparent 48%),"
+            "linear-gradient(135deg, #050819 0%, #0c0d2c 48%, #071329 100%)"
         )
         text_primary = "#eef2ff"
         text_muted = "#c7d2fe"
@@ -154,6 +154,16 @@ header[data-testid="stHeader"] svg {{
     animation: gradientPulse 18s ease infinite;
     color: {text_primary} !important;
 }}
+.stApp::after {{
+    content:""; position:fixed; left:258px; right:0; bottom:0; height:110px;
+    pointer-events:none; z-index:0; opacity:.62;
+    background:
+      radial-gradient(75% 115% at 50% 120%, rgba(28,89,255,.34), transparent 72%),
+      linear-gradient(168deg, transparent 47%, rgba(34,211,238,.22) 48%, transparent 50%),
+      linear-gradient(174deg, transparent 57%, rgba(124,58,237,.28) 58%, transparent 61%),
+      linear-gradient(178deg, transparent 69%, rgba(34,211,238,.12) 70%, transparent 74%);
+}}
+.main .block-container {{ position:relative; z-index:1; }}
 
 .stApp p, .stApp label, .stApp span, .stApp h1, .stApp h2, .stApp h3, .stApp h4 {{
     color: {text_primary};
@@ -189,6 +199,30 @@ section[data-testid="stSidebar"] * {{
     max-width: 1140px;
     padding-top: 3.1rem !important;
     padding-bottom: 3.2rem;
+}}
+
+/* Dashboard proportions, glowing navigation and left control rail */
+section[data-testid="stSidebar"] > div {{ padding: 0.8rem 0.72rem 1rem; }}
+section[data-testid="stSidebar"] {{
+    width: 258px !important; min-width: 258px !important;
+    background: linear-gradient(180deg, rgba(4, 8, 38, 0.98), rgba(12, 14, 58, 0.96)) !important;
+    border-right: 1px solid rgba(69, 115, 255, 0.42);
+    box-shadow: 10px 0 48px rgba(27, 41, 180, 0.16);
+}}
+.sidebar-brand {{ display:flex; align-items:center; gap:0.7rem; padding:0.2rem 0 1rem; }}
+.sidebar-brand-icon {{
+    width:45px; height:45px; display:flex; align-items:center; justify-content:center;
+    border-radius:15px; font-size:1.55rem; color:#dffaff !important;
+    background:radial-gradient(circle at 35% 30%, #67e8f9, #2563eb 48%, #6d28d9 82%);
+    border:1px solid rgba(125,211,252,.8); box-shadow:0 0 22px rgba(34,211,238,.58);
+}}
+.sidebar-brand-name {{ color:#f3f6ff !important; font-weight:800; font-size:1.03rem; line-height:1.15; }}
+.sidebar-brand-sub {{ color:#9da8d8 !important; font-size:.68rem; margin-top:.22rem; }}
+.sidebar-online {{ color:#56f5b7 !important; font-size:.68rem; margin-top:.16rem; }}
+.sidebar-footer {{
+    margin-top:1.15rem; padding:.85rem .25rem .2rem; text-align:center;
+    color:#b9c2ed !important; font-size:.75rem;
+    border-top:1px solid rgba(99,102,241,.24);
 }}
 
 div[data-testid="stElementContainer"]:has(.chat-shell-hook),
@@ -227,14 +261,14 @@ div[data-testid="stHorizontalBlock"]:has(.nav-logo) {{
     -webkit-backdrop-filter: blur(16px);
     border: 1px solid {border_col};
     border-radius: 999px;
-    padding: 0.42rem 0.85rem;
-    box-shadow: 0 10px 30px rgba(79, 70, 229, 0.10);
-    margin-bottom: 1.3rem;
+    padding: 0.34rem 0.7rem;
+    box-shadow: 0 0 26px rgba(35, 80, 255, 0.19), inset 0 0 18px rgba(80, 40, 255, 0.09);
+    margin: 0.1rem auto 1.05rem;
     align-items: center;
 }}
 
 .nav-logo {{
-    display: flex;
+    display:none;
     align-items: center;
     gap: 0.55rem;
     font-weight: 800;
@@ -287,8 +321,45 @@ div[data-testid="stHorizontalBlock"]:has(.nav-logo) button[kind="primary"] p {{
 
 /* Hero Section + Animated AI Orb */
 .hero-section {{
-    text-align: center;
-    padding: 0.9rem 1rem 1.05rem 1rem;
+    text-align: left;
+    padding: 0.55rem 0.4rem 0.65rem;
+}}
+.hero-layout {{
+    display:grid; grid-template-columns:minmax(150px, .78fr) minmax(0, 1.3fr);
+    gap:clamp(.65rem, 2vw, 1.6rem); align-items:center;
+    max-width:930px; margin:0 auto;
+}}
+.mascot-stage {{
+    min-height:245px; position:relative; display:flex; align-items:center; justify-content:center;
+    isolation:isolate;
+}}
+.mascot-stage::before {{
+    content:""; position:absolute; width:clamp(150px, 20vw, 225px); aspect-ratio:1;
+    border-radius:50%; z-index:-1;
+    background:radial-gradient(circle, rgba(35,199,255,.23), rgba(94,47,255,.16) 47%, transparent 72%);
+    filter:blur(5px);
+}}
+.mascot-orbit {{
+    position:absolute; width:190px; height:64px; border:2px solid rgba(34,211,238,.88);
+    border-radius:50%; transform:rotate(-19deg); box-shadow:0 0 14px #22d3ee, inset 0 0 12px #4338ca;
+    animation:orbOrbit 12s linear infinite;
+}}
+.mascot-orbit::after {{
+    content:""; position:absolute; inset:9px -8px; border:1px solid rgba(192,132,252,.7);
+    border-radius:50%; transform:rotate(22deg);
+}}
+.mascot-emoji {{
+    font-size:clamp(7rem, 13vw, 10rem); line-height:1; filter:drop-shadow(0 0 12px #22d3ee) drop-shadow(0 0 26px #6d28d9);
+    animation:floatOrb 3.2s ease-in-out infinite;
+}}
+.mascot-spark {{ position:absolute; color:#67e8f9; text-shadow:0 0 10px #22d3ee; font-size:1.4rem; }}
+.mascot-spark.one {{ top:15%; left:8%; }} .mascot-spark.two {{ top:20%; right:8%; color:#c084fc; }}
+.hero-copy {{ text-align:center; }}
+.hero-badges {{ display:flex; justify-content:center; flex-wrap:wrap; gap:.45rem; margin-top:.9rem; }}
+.hero-badge {{
+    border:1px solid rgba(91,103,238,.42); color:#e9eaff !important;
+    background:rgba(17,24,74,.78); border-radius:999px; padding:.32rem .68rem;
+    font-size:.68rem; box-shadow:0 0 12px rgba(54,97,255,.14);
 }}
 
 .ai-orb {{
@@ -318,20 +389,26 @@ div[data-testid="stHorizontalBlock"]:has(.nav-logo) button[kind="primary"] p {{
 }}
 
 .hero-title {{
-    font-size: clamp(2rem, 4.3vw, 3.2rem);
-    font-weight: 800;
+    font-size: clamp(2.05rem, 4.1vw, 3.6rem);
+    font-style:italic; font-weight: 900;
     line-height: 1.12;
     letter-spacing: -0.025em;
-    margin: 0 auto 0.65rem auto;
+    margin: 0 auto 0.55rem;
     background: {hero_grad};
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }}
+.hero-title span {{
+    background: linear-gradient(90deg, #22d3ee 4%, #818cf8 48%, #e879f9 94%);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 16px rgba(139,92,246,.36));
+}}
 
 .hero-subtitle {{
-    max-width: 680px;
+    max-width: 620px;
     margin: 0 auto;
-    font-size: clamp(0.95rem, 1.5vw, 1.06rem);
+    font-size: clamp(0.88rem, 1.25vw, 1rem);
     color: {text_muted} !important;
     line-height: 1.55;
 }}
@@ -448,11 +525,27 @@ div[data-testid="stHorizontalBlock"]:has(.suggestion-card-hook) button {{
     border: 1px solid {border_col} !important;
     border-radius: 18px !important;
     padding: 0.95rem 1rem !important;
-    min-height: 108px !important;
+    min-height: 124px !important;
     box-shadow: 0 8px 24px rgba(79, 70, 229, 0.08) !important;
     transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease !important;
     white-space: normal !important;
     color: {text_primary} !important;
+}}
+div[data-testid="stHorizontalBlock"]:has(.suggestion-card-hook) > div:nth-child(1) button {{
+    background:linear-gradient(145deg,rgba(18,39,143,.95),rgba(12,13,49,.95)) !important;
+    border-color:rgba(56,115,255,.72) !important; box-shadow:0 0 22px rgba(37,99,235,.23) !important;
+}}
+div[data-testid="stHorizontalBlock"]:has(.suggestion-card-hook) > div:nth-child(2) button {{
+    background:linear-gradient(145deg,rgba(91,35,87,.82),rgba(27,17,57,.96)) !important;
+    border-color:rgba(232,121,249,.65) !important; box-shadow:0 0 22px rgba(217,70,239,.17) !important;
+}}
+div[data-testid="stHorizontalBlock"]:has(.suggestion-card-hook) > div:nth-child(3) button {{
+    background:linear-gradient(145deg,rgba(8,81,84,.72),rgba(10,24,58,.96)) !important;
+    border-color:rgba(45,212,191,.62) !important; box-shadow:0 0 22px rgba(20,184,166,.15) !important;
+}}
+div[data-testid="stHorizontalBlock"]:has(.suggestion-card-hook) > div:nth-child(4) button {{
+    background:linear-gradient(145deg,rgba(15,54,144,.78),rgba(10,20,63,.96)) !important;
+    border-color:rgba(56,189,248,.72) !important; box-shadow:0 0 22px rgba(14,165,233,.18) !important;
 }}
 
 div[data-testid="stHorizontalBlock"]:has(.suggestion-card-hook) button:hover {{
@@ -577,6 +670,7 @@ div[data-testid="stHorizontalBlock"]:has(.suggestion-card-hook) button:hover {{
 /* Responsive layout for tablet & mobile */
 @media (max-width: 992px) {{
     .block-container {{ padding-left: 1rem; padding-right: 1rem; }}
+    div[data-testid="stHorizontalBlock"]:has(.mascot-stage) {{ align-items:center; }}
     div[data-testid="stHorizontalBlock"]:has(.suggestion-card-hook) {{ flex-wrap: wrap !important; }}
     div[data-testid="stHorizontalBlock"]:has(.suggestion-card-hook) > div {{
         flex: 1 1 calc(50% - 0.6rem) !important;
@@ -585,8 +679,16 @@ div[data-testid="stHorizontalBlock"]:has(.suggestion-card-hook) button:hover {{
 }}
 
 @media (max-width: 640px) {{
+    section[data-testid="stSidebar"] {{ width: min(84vw, 300px) !important; min-width: min(84vw, 300px) !important; }}
     .block-container {{ padding-top: 1.25rem !important; padding-left: 0.8rem; padding-right: 0.8rem; }}
-    .hero-section {{ padding: 0.5rem 0.3rem 0.8rem; }}
+    .hero-section {{ padding: 0.35rem 0.15rem 0.65rem; }}
+    .hero-layout {{ grid-template-columns:1fr; gap:.15rem; }}
+    .mascot-stage {{ min-height:140px; }}
+    .mascot-emoji {{ font-size:6rem; }}
+    .mascot-orbit {{ width:145px; height:48px; }}
+    .hero-copy {{ text-align:center; }}
+    div[data-testid="stHorizontalBlock"]:has(.mascot-stage) {{ flex-direction:column !important; gap:0 !important; }}
+    div[data-testid="stHorizontalBlock"]:has(.mascot-stage) > div {{ width:100% !important; flex:1 1 100% !important; }}
     .ai-orb {{ width: 76px; height: 76px; font-size: 1.8rem; }}
     div[data-testid="stHorizontalBlock"]:has(.chat-shell-hook) {{ border-radius: 22px; padding: 0.55rem; gap: 0.25rem; }}
     div[data-testid="stHorizontalBlock"]:has(.nav-logo) {{
@@ -796,25 +898,25 @@ def _generate_suggested_questions(chunks: list[TextChunk]) -> list[dict[str, str
     defaults = [
         {
             "icon": "💬",
-            "title": "Ask anything",
+            "title": "Ask Anything",
             "subtitle": "Query exact facts and numbers from your documents.",
             "prompt": "How many parameters does DistilBERT have?",
         },
         {
             "icon": "✍️",
-            "title": "Write content",
+            "title": "Write Better",
             "subtitle": "Extract structured explanations to draft notes.",
             "prompt": "Why is a fast retriever needed before the neural reader on a CPU?",
         },
         {
             "icon": "💻",
-            "title": "Generate code",
+            "title": "Code Helper",
             "subtitle": "Inspect technical dimensions, parameters, and formulas.",
             "prompt": "What is the embedding dimension of the all-MiniLM-L6-v2 bi-encoder?",
         },
         {
             "icon": "🎓",
-            "title": "Learn something",
+            "title": "Learn Smarter",
             "subtitle": "Understand core concepts and terminology in your files.",
             "prompt": "How does dense retrieval solve vocabulary mismatch between synonyms like cost and price?",
         },
@@ -848,10 +950,10 @@ def _generate_suggested_questions(chunks: list[TextChunk]) -> list[dict[str, str
         return defaults
 
     icons_titles = [
-        ("💬", "Ask anything", "Query key facts directly from your uploaded files."),
-        ("✍️", "Write content", "Pull clear explanations from your documents."),
-        ("💻", "Generate code", "Inspect technical specifications or methods."),
-        ("🎓", "Learn something", "Explore definitions and concepts in your docs."),
+        ("💬", "Ask Anything", "Query key facts from your uploaded files."),
+        ("✍️", "Write Better", "Pull clear explanations from your documents."),
+        ("💻", "Code Helper", "Inspect technical details in your documents."),
+        ("🎓", "Learn Smarter", "Explore concepts and terminology in your docs."),
     ]
     templates = [
         "What is {topic} according to the document?",
@@ -941,24 +1043,30 @@ def _render_top_navbar() -> str:
     )
 
     with c_logo:
-        st.markdown(
-            '<div class="nav-logo">'
-            '<span class="nav-logo-badge">✦</span>'
-            "<span>My Chatbot</span>"
-            "</div>",
-            unsafe_allow_html=True,
-        )
+        st.markdown('<span class="nav-logo"></span>', unsafe_allow_html=True)
+        if st.button(
+            "✦  My Chatbot",
+            key="nav_brand_home",
+            type="primary" if active_page == "Home" else "secondary",
+            use_container_width=True,
+        ):
+            st.session_state["active_page"] = "Home"
+            st.rerun()
 
     nav_items = [
-        (c_home, "Home", "Home"),
-        (c_feat, "Features", "Features"),
-        (c_ana, "Analytics", "Analytics"),
-        (c_price, "Pricing", "Pricing"),
-        (c_login, "Login", user_label),
+        (c_home, "Home", "⌂  Home"),
+        (c_feat, "Features", "✧  Features"),
+        (c_ana, "Analytics", "▥  Analytics"),
+        (c_price, "Pricing", "◇  Pricing"),
+        (c_login, "Login", f"♙  {user_label}"),
     ]
     for col, page_key, btn_text in nav_items:
         with col:
-            btn_type = "primary" if active_page == page_key else "secondary"
+            btn_type = (
+                "primary"
+                if active_page == page_key and page_key != "Home"
+                else "secondary"
+            )
             if st.button(btn_text, key=f"nav_{page_key}", type=btn_type, use_container_width=True):
                 st.session_state["active_page"] = page_key
                 st.rerun()
@@ -1438,9 +1546,16 @@ def main() -> None:
 
     # --- Sidebar Advanced Pipeline Settings ---
     with st.sidebar:
-        st.header("Advanced Pipeline Settings")
+        st.markdown(
+            '<div class="sidebar-brand">'
+            '<div class="sidebar-brand-icon">🤖</div>'
+            '<div><div class="sidebar-brand-name">My Chatbot</div>'
+            '<div class="sidebar-brand-sub">Automatic Question Answering</div>'
+            '<div class="sidebar-online">● Online</div></div></div>',
+            unsafe_allow_html=True,
+        )
+        st.markdown("#### AI Controls")
         status_placeholder = st.empty()
-
         retriever_label = st.selectbox(
             "Retriever Model",
             options=list(RETRIEVER_LABELS.keys()),
@@ -1478,6 +1593,11 @@ def main() -> None:
         )
 
         with st.expander("⚙️ Advanced Settings", expanded=False):
+            st.selectbox(
+                "Reply language",
+                options=["English", "हिन्दी"],
+                key="assistant_language",
+            )
             sentence_aware = st.toggle(
                 "Sentence-Aware Chunking",
                 value=DEFAULT_CONFIG.sentence_aware_chunking,
@@ -1496,6 +1616,10 @@ def main() -> None:
             st.session_state["history"] = []
             st.session_state["last_result"] = None
             st.rerun()
+        st.markdown(
+            '<div class="sidebar-footer">🚀 &nbsp; Smart · Fast · Helpful</div>',
+            unsafe_allow_html=True,
+        )
 
     # Apply dynamic Light/Dark CSS after reading theme toggle
     st.markdown(_build_theme_css(dark_theme), unsafe_allow_html=True)
@@ -1508,16 +1632,12 @@ def main() -> None:
 
     # --- Sync uploaded files across pages ---
     if active_page == "Home":
-        pop_files = st.session_state.get("chat_file_uploader")
         drop_files = st.session_state.get("main_file_uploader")
-        active_upload = drop_files or pop_files
-        if active_upload:
+        if drop_files:
             st.session_state["uploaded_payloads"] = tuple(
-                (f.name, f.getvalue()) for f in active_upload
+                (f.name, f.getvalue()) for f in drop_files
             )
-        elif ("main_file_uploader" in st.session_state and not drop_files) and (
-            "chat_file_uploader" not in st.session_state or not pop_files
-        ):
+        elif "main_file_uploader" in st.session_state and not drop_files:
             st.session_state["uploaded_payloads"] = ()
 
     payloads: tuple[tuple[str, bytes], ...] = ()
@@ -1565,72 +1685,26 @@ def main() -> None:
         return
 
     # --- Home Dashboard: Hero + Rounded Chat Bar + Drag-and-Drop + Suggestions ---
-    st.markdown(
-        '<div class="hero-section">'
-        '<div class="ai-orb">✦</div>'
-        '<div class="hero-title">Your AI Assistant is Here</div>'
-        '<p class="hero-subtitle">'
-        "Ask in English or Hindi by voice or text. Get grounded answers from your documents, "
-        "with citations, confidence metrics, and a spoken reply."
-        "</p>"
-        "</div>",
-        unsafe_allow_html=True,
-    )
-
-    with st.expander("🎙 Voice Chat · English / हिन्दी", expanded=False):
-        st.selectbox(
-            "Assistant reply language",
-            options=["English", "हिन्दी"],
-            key="assistant_language",
-        )
-        voice_language = st.selectbox(
-            "Spoken question language",
-            options=["English", "हिन्दी"],
-            key="voice_language",
-        )
+    hero_left, hero_right = st.columns([0.9, 1.25], gap="small")
+    with hero_left:
         st.markdown(
-            '<div class="voice-capture-wave" aria-label="Animated voice waveform">'
-            + "".join("<span></span>" for _ in range(19))
-            + "</div>",
+            '<div class="mascot-stage">'
+            '<span class="mascot-spark one">✦</span><span class="mascot-spark two">✧</span>'
+            '<div class="mascot-orbit"></div><div class="mascot-emoji">🤖</div>'
+            '</div>',
             unsafe_allow_html=True,
         )
-        recorded_audio = None
-        try:
-            from streamlit_mic_recorder import mic_recorder
-
-            recorded_audio = mic_recorder(
-                start_prompt="🎙 Start recording",
-                stop_prompt="⏹ Stop recording",
-                just_once=True,
-                use_container_width=True,
-                key="voice_audio",
-            )
-        except ImportError:
-            st.info(
-                "Microphone support is not installed yet. In your project terminal run "
-                "`python -m pip install -r requirements.txt`, then restart Streamlit. "
-                "You can still type questions below."
-            )
-        st.caption(
-            "Speech is recognized locally on your device. Hindi voice questions are translated "
-            "to English for document search. The first use downloads a small speech model."
+    with hero_right:
+        st.markdown(
+            '<div class="hero-copy">'
+            '<div class="hero-title">Your AI Assistant<br><span>is Here</span></div>'
+            '<p class="hero-subtitle">Ask in English or Hindi by voice or text. Get grounded answers '
+            'from your documents, with citations, confidence metrics, and a spoken reply.</p>'
+            '<div class="hero-badges"><span class="hero-badge">🎙 Voice Support</span>'
+            '<span class="hero-badge">▤ Document Aware</span>'
+            '<span class="hero-badge">✓ Highly Accurate</span></div></div>',
+            unsafe_allow_html=True,
         )
-        if recorded_audio and st.button("Transcribe & Ask ✨", key="transcribe_voice", type="primary"):
-            try:
-                audio_bytes = (
-                    recorded_audio.get("bytes", b"")
-                    if isinstance(recorded_audio, dict)
-                    else recorded_audio.getvalue()
-                )
-                transcript = _transcribe_voice(audio_bytes, voice_language)
-                if transcript:
-                    st.session_state["pending_prompt"] = transcript
-                    st.toast(f"Heard: {transcript}")
-                    st.rerun()
-                else:
-                    st.warning("I couldn't hear a clear question. Please try recording again.")
-            except Exception as exc:
-                st.error(f"Voice recognition failed: {exc}")
 
     if st.session_state["pending_prompt"]:
         st.session_state["question_input"] = st.session_state["pending_prompt"]
@@ -1640,19 +1714,42 @@ def main() -> None:
         auto_run_prompt = None
 
     # Large Rounded Chat Input Box
-    col_attach, col_input, col_send = st.columns([0.9, 7.1, 2.0])
-    with col_attach:
+    col_mic, col_input, col_send = st.columns([0.9, 7.1, 2.0])
+    with col_mic:
         st.markdown('<span class="chat-shell-hook"></span>', unsafe_allow_html=True)
-        with st.popover("📎", help="Quick-attach PDF or TXT files"):
-            st.markdown("**Attach Documents (PDF / TXT)**")
-            st.file_uploader(
-                "Quick attach",
-                type=["pdf", "txt"],
-                accept_multiple_files=True,
-                key="chat_file_uploader",
-                label_visibility="collapsed",
+        with st.popover("🎙", help="Record a question in English or Hindi"):
+            st.markdown("**Voice Chat · English / हिन्दी**")
+            voice_language = st.selectbox(
+                "Spoken question language", ["English", "हिन्दी"], key="voice_language"
             )
-            st.caption("Processed 100% locally on your CPU.")
+            st.markdown(
+                '<div class="voice-capture-wave" aria-label="Voice waveform">'
+                + "".join("<span></span>" for _ in range(15)) + "</div>",
+                unsafe_allow_html=True,
+            )
+            recorded_audio = None
+            try:
+                from streamlit_mic_recorder import mic_recorder
+                recorded_audio = mic_recorder(
+                    start_prompt="🎙 Start recording",
+                    stop_prompt="⏹ Stop recording",
+                    just_once=True,
+                    use_container_width=True,
+                    key="voice_audio",
+                )
+            except ImportError:
+                st.info("Install microphone support with `python -m pip install -r requirements.txt`.")
+            if recorded_audio and st.button("Transcribe & Ask ✨", key="transcribe_voice", type="primary"):
+                try:
+                    audio_bytes = recorded_audio.get("bytes", b"")
+                    transcript = _transcribe_voice(audio_bytes, voice_language)
+                    if transcript:
+                        st.session_state["pending_prompt"] = transcript
+                        st.rerun()
+                    else:
+                        st.warning("I couldn't hear a clear question. Please record again.")
+                except Exception as exc:
+                    st.error(f"Voice recognition failed: {exc}")
     with col_input:
         question = st.text_input(
             "Ask a question",
@@ -1664,7 +1761,7 @@ def main() -> None:
         send_clicked = st.button("Send ➤", type="primary", use_container_width=True)
 
     # Drag-and-Drop Upload Area & Uploaded Document Preview
-    with st.expander("📂 Drag & Drop PDF / TXT Documents & Preview", expanded=not bool(chunks)):
+    with st.expander("📂 Drag & Drop PDF / TXT Documents & Preview", expanded=False):
         st.file_uploader(
             "Drop multiple PDF or TXT files here",
             type=["pdf", "txt"],
@@ -1786,4 +1883,5 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
 
