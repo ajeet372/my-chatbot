@@ -25,6 +25,7 @@ import re
 import sys
 import time
 import wave
+from uuid import uuid4
 from io import BytesIO
 from pathlib import Path
 from typing import Any
@@ -289,7 +290,7 @@ div[data-testid="stHorizontalBlock"]:has(.nav-logo) {{
 
 div[data-testid="stHorizontalBlock"]:has(.nav-menu-hook):not(:has(.nav-logo)) {{
     width:100%;
-    max-width:540px;
+    max-width:660px;
     margin:0;
     background:rgba(5,11,42,.82);
     backdrop-filter:blur(16px);
@@ -474,6 +475,45 @@ div[data-testid="stHorizontalBlock"]:has(.nav-logo) button[kind="primary"] p {{
     font-size: clamp(0.88rem, 1.25vw, 1rem);
     color: {text_muted} !important;
     line-height: 1.55;
+}}
+.conversation-shell {{ max-width:1040px; margin:0 auto; }}
+.conversation-heading {{ display:flex; align-items:center; gap:1rem; margin:.5rem 0 1.2rem; }}
+.conversation-avatar {{
+    width:68px; height:68px; border-radius:22px; display:grid; place-items:center;
+    font-size:2.2rem; background:radial-gradient(circle at 34% 25%,#e0faff,#38bdf8 25%,#3945c5 62%,#1d1248);
+    box-shadow:0 0 24px rgba(34,211,238,.52),inset 0 0 18px rgba(255,255,255,.42);
+    animation:floatOrb 3s ease-in-out infinite;
+}}
+.robot-avatar-scene {{ width:clamp(190px,26vw,300px); height:250px; position:relative; display:grid; place-items:center; perspective:700px; animation:mascotBob 3.4s ease-in-out infinite; }}
+.robot-avatar-scene::before {{ content:""; position:absolute; inset:18% 8%; border-radius:50%; background:radial-gradient(circle,rgba(32,191,255,.43),rgba(96,51,255,.2) 50%,transparent 74%); filter:blur(16px); animation:mascotGlow 3s ease-in-out infinite; }}
+.robot-head {{ width:190px; height:154px; position:relative; z-index:1; border-radius:46% 46% 42% 42%; background:linear-gradient(145deg,#f8ffff 0%,#a8ddff 26%,#596bf1 57%,#202a83 100%); border:3px solid #81e8ff; box-shadow:inset 8px 8px 18px #ffffffa8,inset -12px -12px 20px #121d77,0 0 25px #25ceffb0; transform:rotateY(-8deg); }}
+.robot-visor {{ position:absolute; inset:27px 17px 25px; border-radius:42%; background:radial-gradient(ellipse at 50% 35%,#15296c,#030822 75%); border:2px solid #87eaff; box-shadow:0 0 16px #37dfff; display:flex; align-items:center; justify-content:center; gap:36px; }}
+.robot-eye {{ width:17px; height:28px; border-radius:50%; background:#21eaff; box-shadow:0 0 15px #22d3ee; animation:eyeBlink 4.6s infinite; }}
+.robot-mouth {{ position:absolute; left:50%; bottom:17px; transform:translateX(-50%); width:35px; height:12px; border:3px solid #31e9ff; border-top:0; border-radius:0 0 24px 24px; filter:drop-shadow(0 0 5px #22d3ee); }}
+.robot-headset {{ position:absolute; z-index:2; width:222px; height:175px; border:9px solid #5cddff; border-bottom-color:transparent; border-radius:50% 50% 35% 35%; filter:drop-shadow(0 0 9px #378cff); }}
+.robot-ear {{ position:absolute; z-index:3; width:24px; height:55px; top:90px; border-radius:12px; background:linear-gradient(90deg,#a4f7ff,#2873ff 70%,#552eff); box-shadow:0 0 12px #27ceff; }}
+.robot-ear.left {{ left:calc(50% - 118px); }} .robot-ear.right {{ right:calc(50% - 118px); }}
+.robot-antenna {{ position:absolute; width:4px; height:27px; top:21px; left:50%; background:#45dfff; box-shadow:0 0 8px #22d3ee; }}
+.robot-antenna::before {{ content:""; position:absolute; width:11px; height:11px; border-radius:50%; background:#d5ffff; box-shadow:0 0 12px #22d3ee; top:-7px; left:-4px; }}
+.robot-avatar-scene.is-speaking .robot-mouth {{ animation:robotTalk .22s ease-in-out infinite alternate; }}
+.robot-avatar-scene.is-speaking .robot-eye {{ animation:robotLook .8s ease-in-out infinite alternate; }}
+@keyframes eyeBlink {{ 0%,46%,50%,100% {{ transform:scaleY(1); }} 48% {{ transform:scaleY(.12); }} }}
+@keyframes robotTalk {{ from {{ width:20px; height:7px; }} to {{ width:34px; height:23px; }} }}
+@keyframes robotLook {{ from {{ transform:translateY(-3px); }} to {{ transform:translateY(3px); }} }}
+.conversation-bubble-user {{
+    margin:.8rem 0 .4rem auto; max-width:82%; padding:.75rem 1rem; border-radius:18px 18px 4px 18px;
+    color:#f6f8ff; background:linear-gradient(120deg,#2456c9,#7138cc); box-shadow:0 8px 24px #291b8738;
+}}
+.conversation-bubble-ai {{
+    margin:.4rem auto .9rem 0; max-width:90%; padding:1rem 1.15rem; border-radius:18px 18px 18px 4px;
+    color:#eef4ff; background:linear-gradient(140deg,rgba(15,28,76,.92),rgba(24,19,66,.92));
+    border:1px solid rgba(80,142,255,.38); box-shadow:0 8px 25px rgba(22,61,180,.17);
+}}
+.conversation-source {{ color:#9eafff !important; font-size:.8rem; margin-top:.7rem; }}
+.chat-history-row button {{ text-align:left !important; }}
+@media (max-width:760px) {{
+    .conversation-bubble-user,.conversation-bubble-ai {{ max-width:100%; }}
+    .conversation-avatar {{ width:54px; height:54px; font-size:1.8rem; }}
 }}
 
 .voice-capture-wave {{
@@ -784,6 +824,7 @@ div[data-testid="stHorizontalBlock"]:has(.suggestion-card-hook) button:hover {{
 }}
 @media (prefers-reduced-motion: reduce) {{
     .stApp, .mascot-stage::before, .mascot-orbit, .mascot-emoji, .mascot-spark,
+    .robot-avatar-scene, .robot-avatar-scene::before, .robot-mouth, .robot-eye,
     .ai-orb, .ai-orb::before, .ai-orb::after, .voice-capture-wave span,
     div[data-testid="stHorizontalBlock"]:has(.chat-shell-hook),
     div[data-testid="stHorizontalBlock"]:has(.suggestion-card-hook) > div {{ animation:none !important; }}
@@ -860,10 +901,13 @@ def _transcribe_voice(audio_bytes: bytes, language: str) -> str:
         divisor = gcd(sample_rate, 16000)
         samples = resample_poly(samples, 16000 // divisor, sample_rate // divisor).astype(np.float32)
     lang = "hindi" if language == "हिन्दी" else "english"
-    task = "translate" if lang == "hindi" else "transcribe"
+    task = "transcribe"
+    generate_kwargs = {"task": task}
+    if language != "Auto detect":
+        generate_kwargs["language"] = lang
     transcript = load_speech_recognizer()(
         {"raw": samples, "sampling_rate": 16000},
-        generate_kwargs={"language": lang, "task": task},
+        generate_kwargs=generate_kwargs,
         chunk_length_s=30,
         max_new_tokens=128,
     )
@@ -1145,9 +1189,10 @@ def _render_top_navbar() -> str:
         )
 
     with c_nav:
-        nav_cols = st.columns([0.9, 1.0, 1.1, 0.9, 0.9], gap="small")
+        nav_cols = st.columns([0.85, 0.8, 1.0, 1.1, 0.9, 0.9], gap="small")
         nav_items = [
             ("Home", "⌂  Home"),
+            ("Chat", "✦  Chat"),
             ("Features", "✦  Features"),
             ("Analytics", "▥  Analytics"),
             ("Pricing", "◇  Pricing"),
@@ -1163,6 +1208,18 @@ def _render_top_navbar() -> str:
                     st.rerun()
 
     return st.session_state["active_page"]
+
+
+def _robot_avatar_html(speaking: bool = False) -> str:
+    """Small CSS 3D-style assistant avatar with idle and speaking expressions."""
+    state = " is-speaking" if speaking else ""
+    return (
+        f'<div class="robot-avatar-scene{state}" aria-label="Animated AI assistant">'
+        '<div class="robot-antenna"></div><div class="robot-headset"></div>'
+        '<div class="robot-ear left"></div><div class="robot-ear right"></div>'
+        '<div class="robot-head"><div class="robot-visor"><i class="robot-eye"></i>'
+        '<i class="robot-eye"></i><i class="robot-mouth"></i></div></div></div>'
+    )
 
 
 def _execute_query(
@@ -1186,6 +1243,24 @@ def _execute_query(
     except Exception as exc:
         st.error(f"Hindi translation model could not load: {exc}")
         return
+    # Resolve short follow-ups from the active conversation using its prior turn.
+    active_chat_id = st.session_state.get("active_conversation_id")
+    active_chat = st.session_state.get("conversations", {}).get(active_chat_id, {})
+    previous_turns = active_chat.get("messages", [])
+    if previous_turns and re.search(
+        r"\b(it|this|that|they|them|those|these|more|explain|why|how|iska|uska|ye|woh|aur)\b",
+        search_question.lower(),
+    ):
+        prior_user = next(
+            (m["content"] for m in reversed(previous_turns) if m["role"] == "user"), ""
+        )
+        prior_answer = next(
+            (m["content"] for m in reversed(previous_turns) if m["role"] == "assistant"), ""
+        )
+        search_question = (
+            f"Context: previous question was '{prior_user}'. "
+            f"The answer was '{prior_answer[:700]}'. Follow-up: {search_question}"
+        )
     with st.spinner(f"Searching with {retriever_key.upper()} and extracting answer..."):
         t0 = time.perf_counter()
         retriever = _build_retriever(retriever_key, dense_model_name)
@@ -1229,6 +1304,23 @@ def _execute_query(
         "retrieved_count": len(all_candidates),
     }
 
+    if not active_chat_id or active_chat_id not in st.session_state.get("conversations", {}):
+        active_chat_id = uuid4().hex
+        st.session_state.setdefault("conversations", {})[active_chat_id] = {
+            "title": question_text[:52], "messages": [],
+        }
+        st.session_state["active_conversation_id"] = active_chat_id
+    conversation = st.session_state["conversations"][active_chat_id]
+    if not conversation["messages"]:
+        conversation["title"] = question_text[:52]
+    conversation["messages"].extend([
+        {"role": "user", "content": question_text},
+        {
+            "role": "assistant", "content": result.answer,
+            "payload": st.session_state["last_result"], "streamed": False,
+        },
+    ])
+
     source_str = (
         _format_source_label(
             result.best_candidate.chunk.source_file,
@@ -1255,6 +1347,123 @@ def _execute_query(
     )
 
 
+def _render_conversation_page(
+    chunks: list[TextChunk],
+    retriever_key: str,
+    dense_model_name: str,
+    use_reranker: bool,
+    reader: QAReader,
+    top_k: int,
+    confidence_threshold: float,
+    null_threshold: float | None,
+    doc_count: int,
+) -> None:
+    """Render searchable, session-memory conversation threads with citations."""
+    chats: dict[str, dict[str, Any]] = st.session_state.setdefault("conversations", {})
+    active_id = st.session_state.get("active_conversation_id")
+    left, main_col = st.columns([1.05, 3.2], gap="large")
+    with left:
+        st.markdown("### 💬 Chats")
+        if st.button("＋ New conversation", use_container_width=True, type="primary"):
+            active_id = uuid4().hex
+            chats[active_id] = {"title": "New conversation", "messages": []}
+            st.session_state["active_conversation_id"] = active_id
+            st.rerun()
+        chat_search = st.text_input("Search chats", placeholder="Search past questions...").strip().lower()
+        for chat_id, chat in reversed(list(chats.items())):
+            searchable = " ".join(
+                [chat.get("title", "")] + [m.get("content", "") for m in chat.get("messages", [])]
+            ).lower()
+            if chat_search and chat_search not in searchable:
+                continue
+            if st.button(
+                f"🗨 {chat.get('title', 'Conversation')[:34]}",
+                key=f"select_chat_{chat_id}", use_container_width=True,
+            ):
+                st.session_state["active_conversation_id"] = chat_id
+                st.rerun()
+    if not active_id or active_id not in chats:
+        active_id = uuid4().hex
+        chats[active_id] = {"title": "New conversation", "messages": []}
+        st.session_state["active_conversation_id"] = active_id
+    chat = chats[active_id]
+    with main_col:
+        st.markdown('<div class="conversation-shell">', unsafe_allow_html=True)
+        speaking_now = bool(chat["messages"] and chat["messages"][-1].get("role") == "assistant" and not chat["messages"][-1].get("streamed"))
+        st.markdown(
+            '<div class="conversation-heading">' + _robot_avatar_html(speaking_now) +
+            '<div><h2 style="margin:0">My Chatbot</h2><span>Ask follow-ups and keep the context in this chat.</span></div></div>',
+            unsafe_allow_html=True,
+        )
+        if not chunks:
+            st.info("Upload one or more PDF/TXT files on Home to start a document conversation.")
+        for idx, message in enumerate(chat["messages"]):
+            if message["role"] == "user":
+                with st.chat_message("user", avatar="🧑‍💻"):
+                    st.markdown(message["content"])
+                continue
+            with st.chat_message("assistant", avatar="🤖"):
+                payload = message.get("payload")
+                if not message.get("streamed") and idx == len(chat["messages"]) - 1:
+                    def token_stream():
+                        for word in message["content"].split():
+                            time.sleep(0.025)
+                            yield word + " "
+                    st.write_stream(token_stream())
+                    message["streamed"] = True
+                else:
+                    st.markdown(message["content"])
+                if payload:
+                    result = payload["result"]
+                    if result.best_candidate:
+                        chunk = result.best_candidate.chunk
+                        source = _format_source_label(chunk.source_file, chunk.page)
+                        st.caption(f"📄 Source: {source} · Confidence: {result.confidence:.1%}")
+                        with st.expander("View cited passage"):
+                            st.markdown(_render_highlighted_passage(
+                                chunk.text, result.best_candidate.start_char, result.best_candidate.end_char
+                            ), unsafe_allow_html=True)
+                    _render_speech_button(result.answer, key_suffix=f"chat-{active_id}-{idx}")
+        with st.popover("🎙 Ask by voice"):
+            chat_voice_language = st.selectbox(
+                "Spoken language", ["Auto detect", "English", "हिन्दी"], key="chat_voice_language"
+            )
+            try:
+                from streamlit_mic_recorder import mic_recorder
+                chat_audio = mic_recorder(
+                    start_prompt="🎙 Start recording", stop_prompt="⏹ Stop recording",
+                    just_once=True, use_container_width=True, key="chat_voice_audio",
+                )
+                if chat_audio and st.button("Transcribe & send", key="chat_transcribe_send", type="primary"):
+                    transcript = _transcribe_voice(chat_audio.get("bytes", b""), chat_voice_language)
+                    if transcript.strip():
+                        _execute_query(
+                            question_text=transcript.strip(), chunks=chunks, retriever_key=retriever_key,
+                            dense_model_name=dense_model_name, use_reranker=use_reranker, reader=reader,
+                            top_k=top_k, confidence_threshold=confidence_threshold, null_threshold=null_threshold,
+                        )
+                        st.rerun()
+                    else:
+                        st.warning("I couldn't hear a clear question. Please record again.")
+            except ImportError:
+                st.info("Install microphone support with `python -m pip install -r requirements.txt`.")
+        with st.form(f"chat_form_{active_id}", clear_on_submit=True):
+            qcol, sendcol = st.columns([5.5, 1.4])
+            with qcol:
+                prompt = st.text_input("Your message", placeholder="Ask a follow-up about your documents…", label_visibility="collapsed")
+            with sendcol:
+                submitted = st.form_submit_button("Send", type="primary", use_container_width=True)
+        if submitted:
+            if not chunks:
+                st.warning("Upload at least one readable PDF/TXT document before asking a question.")
+            elif prompt.strip():
+                _execute_query(
+                    question_text=prompt.strip(), chunks=chunks, retriever_key=retriever_key,
+                    dense_model_name=dense_model_name, use_reranker=use_reranker, reader=reader,
+                    top_k=top_k, confidence_threshold=confidence_threshold, null_threshold=null_threshold,
+                )
+                st.rerun()
+        st.markdown("</div>", unsafe_allow_html=True)
 def _render_result(
     payload: dict[str, Any],
     doc_count: int,
@@ -1634,6 +1843,8 @@ def main() -> None:
     st.session_state.setdefault("dark_theme", True)
     st.session_state.setdefault("voice_language", "English")
     st.session_state.setdefault("assistant_language", "English")
+    st.session_state.setdefault("conversations", {})
+    st.session_state.setdefault("active_conversation_id", None)
 
     # --- Sidebar Advanced Pipeline Settings ---
     with st.sidebar:
@@ -1693,6 +1904,8 @@ def main() -> None:
         if st.button("Clear Question History", use_container_width=True):
             st.session_state["history"] = []
             st.session_state["last_result"] = None
+            st.session_state["conversations"] = {}
+            st.session_state["active_conversation_id"] = None
             st.rerun()
         st.markdown(
             '<div class="sidebar-footer">🚀 &nbsp; Smart · Fast · Helpful</div>',
@@ -1766,6 +1979,12 @@ def main() -> None:
         unsafe_allow_html=True,
     )
 
+    if active_page == "Chat":
+        _render_conversation_page(
+            chunks, retriever_key, dense_model_name, use_reranker, reader,
+            top_k, confidence_threshold, null_threshold, doc_count,
+        )
+        return
     if active_page == "Features":
         _render_features_page(chunks, page_counts, file_previews)
         return
@@ -1785,7 +2004,7 @@ def main() -> None:
         st.markdown(
             '<div class="mascot-stage">'
             '<span class="mascot-spark one">✦</span><span class="mascot-spark two">✧</span>'
-            '<div class="mascot-orbit"></div><div class="mascot-emoji">🤖</div>'
+            '<div class="mascot-orbit"></div>' + _robot_avatar_html() +
             '</div>',
             unsafe_allow_html=True,
         )
@@ -1820,7 +2039,7 @@ def main() -> None:
                 key="assistant_language",
             )
             voice_language = st.selectbox(
-                "Spoken question language", ["English", "हिन्दी"], key="voice_language"
+                "Spoken question language", ["Auto detect", "English", "हिन्दी"], key="voice_language"
             )
             st.markdown(
                 '<div class="voice-capture-wave" aria-label="Voice waveform">'
@@ -1924,6 +2143,8 @@ def main() -> None:
                 confidence_threshold=confidence_threshold,
                 null_threshold=null_threshold,
             )
+            st.session_state["active_page"] = "Chat"
+            st.rerun()
 
     # Render Result + Handle Regenerate
     if st.session_state["last_result"] is not None:

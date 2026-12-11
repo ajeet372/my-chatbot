@@ -140,12 +140,14 @@ Outputs CSV tables and PNG bar charts into `report/`.
 
 ## Voice Chat and Languages
 
-- Tap the microphone button inside the chat bar to record a question in English or Hindi. Chrome will ask for microphone permission; mic support installs from requirements.txt.
-- Speech recognition runs locally with the compact Whisper Tiny model. For Hindi speech, the transcript is translated to English locally so the document QA reader can search English documents.
+- Open **Chat** for a separate conversation screen with searchable chat threads, follow-up context, and answers that stream in as text.
+- Upload several PDF/TXT files together from **Home**; retrieval searches across all indexed files and shows the source filename and PDF page citation for each answer.
+- Tap the microphone button or **Ask by voice** to record a question. Choose automatic English/Hindi detection or set the spoken language. Chrome will ask for microphone permission; mic support installs from requirements.txt.
+- Speech recognition runs locally with the compact Whisper Tiny model. Hindi transcripts are translated locally so the document QA reader can search English documents.
 - Choose English or Hindi for the assistant reply. Hindi text questions are translated locally before document search, and English answers are translated locally when Hindi replies are selected. Use **Listen to answer** to hear replies with the browser's built-in speech voices.
-- Previous questions and answers remain searchable in the session's **Chat History** section.
+- The animated CSS assistant avatar changes its mouth and eye motion while a reply streams. Conversation memory and searchable chat threads are kept for the current app session.
 
-The reply language option is available from the microphone settings beside the chat input on the home page, and in Advanced Settings on other pages. The first voice use downloads the speech model from Hugging Face. Choosing Hindi may also download local translation models on first use. Microphone recording requires the pinned `streamlit-mic-recorder` package and a supported browser. Speech playback uses the browser; no cloud speech API is used.
+The reply language option is in the microphone settings on Home. The first voice use downloads the speech model from Hugging Face. Choosing Hindi may also download local translation models on first use. Microphone recording requires the pinned `streamlit-mic-recorder` package and a supported browser. Speech playback uses the browser; no cloud speech API is used.
 ### Run the Project in Chrome on Windows
 
 Install Python 3.10+, then in PowerShell from this folder run:
@@ -162,5 +164,4 @@ Streamlit opens the app in your browser. If it does not, go to **http://localhos
 ## Evaluation
 
 Run `python src/evaluate.py --quick` to generate local comparison tables and charts under `report/`.
-
 
