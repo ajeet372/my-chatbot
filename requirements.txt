@@ -1,0 +1,25 @@
+# Core PDF & Document Processing
+pdfplumber==0.11.4
+
+# Classical & Dense Retrieval
+scikit-learn==1.5.2
+rank-bm25==0.2.2
+sentence-transformers==3.1.1
+
+# Transformer Reader & Fine-Tuning (CPU-compatible)
+torch==2.4.1
+transformers==4.45.2
+datasets==3.0.1
+accelerate==0.34.2
+
+# Data Processing & Visualization
+numpy==1.26.4
+pandas==2.2.3
+matplotlib==3.9.2
+
+# Web UI
+streamlit==1.39.0
+
+# Testing
+pytest==8.3.3
+streamlit-mic-recorder==0.0.8

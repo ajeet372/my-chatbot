@@ -1,0 +1,62 @@
+[
+  {
+    "question": "Who introduced Transformers in the 2017 paper Attention Is All You Need?",
+    "answer": "Vaswani and colleagues at Google",
+    "source_file": "transformer_notes.txt"
+  },
+  {
+    "question": "What mechanism do transformers rely on instead of sequential RNN processing?",
+    "answer": "self-attention mechanisms",
+    "source_file": "transformer_notes.txt"
+  },
+  {
+    "question": "In what year was BERT released by Google AI?",
+    "answer": "2018",
+    "source_file": "transformer_notes.txt"
+  },
+  {
+    "question": "What percentage of input tokens are randomly masked in Masked Language Modeling?",
+    "answer": "15 percent",
+    "source_file": "transformer_notes.txt"
+  },
+  {
+    "question": "How many transformer layers does DistilBERT use?",
+    "answer": "6 transformer layers",
+    "source_file": "transformer_notes.txt"
+  },
+  {
+    "question": "How many parameters does DistilBERT have?",
+    "answer": "around 66 million parameters",
+    "source_file": "transformer_notes.txt"
+  },
+  {
+    "question": "What two probability distributions does an extractive QA reader predict?",
+    "answer": "a start-position logit vector and an end-position logit vector",
+    "source_file": "transformer_notes.txt"
+  },
+  {
+    "question": "Why is a fast retriever needed before the neural reader on a CPU?",
+    "answer": "narrows down the search space from hundreds or thousands of text chunks to the top-k most relevant passages",
+    "source_file": "retrieval_notes.txt"
+  },
+  {
+    "question": "Which BM25 parameter controls term-frequency saturation?",
+    "answer": "k1",
+    "source_file": "retrieval_notes.txt"
+  },
+  {
+    "question": "Which BM25 parameter adjusts for chunks of varying lengths?",
+    "answer": "b",
+    "source_file": "retrieval_notes.txt"
+  },
+  {
+    "question": "What is the embedding dimension of the all-MiniLM-L6-v2 bi-encoder?",
+    "answer": "384-dimensional",
+    "source_file": "retrieval_notes.txt"
+  },
+  {
+    "question": "How does dense retrieval solve vocabulary mismatch between synonyms like cost and price?",
+    "answer": "maps each chunk and query into a compact 384-dimensional dense embedding vector",
+    "source_file": "retrieval_notes.txt"
+  }
+]

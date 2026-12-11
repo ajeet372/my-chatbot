@@ -1,0 +1,9 @@
+Information Retrieval Foundations for Question Answering
+
+Open-domain and document-based question answering systems typically follow a two-stage Retriever-Reader architecture. Reading every single page of a large document collection with a neural transformer model would be far too slow on a CPU. Therefore, a fast retriever first narrows down the search space from hundreds or thousands of text chunks to the top-k most relevant passages. Only those top-k candidate chunks are passed to the neural reader model.
+
+Term Frequency-Inverse Document Frequency (TF-IDF) is a classic statistical weighting scheme. Term frequency measures how often a word appears in a specific chunk, while inverse document frequency down-weights common words like "the" or "is" that appear across almost every chunk. By representing queries and chunks as sparse TF-IDF vectors and computing cosine similarity, a baseline retriever can match exact keywords quickly without any neural network.
+
+BM25 (Best Matching 25) improves upon raw TF-IDF by adding term-frequency saturation and document-length normalization. In TF-IDF, a word appearing ten times receives roughly ten times the weight of a word appearing once. BM25 applies a saturating curve controlled by parameter k1 so repeated occurrences contribute diminishing returns, while parameter b adjusts for chunks of varying lengths. Despite being a lexical matching method, BM25 remains a strong, reliable baseline in modern search pipelines.
+
+Dense retrieval overcomes the vocabulary mismatch problem of lexical methods. Instead of matching exact surface words, a bi-encoder such as all-MiniLM-L6-v2 maps each chunk and query into a compact 384-dimensional dense embedding vector. Semantic similarity is then measured using cosine similarity in vector space, enabling retrieval even when the question uses synonyms (for example, "cost" matching "price").
